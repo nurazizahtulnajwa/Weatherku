@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WeatherKu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+        <img src="assets/logo.png" alt="logo" class="nav-logo">
+        WeatherKu
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">🏠 Dashboard</a>
+      <a href="activities.html" class="nav-link">📋 My Activities</a>
+    </div>
+  </nav>
+
+  <!-- SEARCH SECTION -->
+  <div class="hero">
+    <h1>Weather Analytics & Forecast</h1>
+    <p>Search any city to get weather data and activity recommendations</p>
+
+    <div class="search-bar">
+      <input type="text" id="cityInput" placeholder="Enter city name e.g. Kuala Lumpur" />
+      <button onclick="fetchWeather()">🔍 Search</button>
+    </div>
+
+    
+  </div>
+
+  <!-- LOADING -->
+  <div id="loading" class="loading hidden">
+    ⏳ Loading weather data...blop blop blop
+  </div>
+
+  <!-- ERROR -->
+  <div id="errorMsg" class="error hidden"></div>
+
+  <!-- RESULTS (hidden until search) -->
+  <div id="results" class="hidden">
+
+    <!-- CURRENT WEATHER -->
+    <div class="section">
+      <h2>📍 Current Weather</h2>
+      <div class="weather-card">
+        <div class="weather-card">
+            <div class="weather-top">
+
+    <!-- LEFT: picture + city info -->
+    <div class="weather-left">
+      <img id="weatherIcon" class="weather-img" src="assets/sunny.jpg" alt="weather">
+      <div class="weather-info">
+        <h2 id="cityName">--</h2>
+        <p id="countryName">--</p>
+        <div class="big-temp">
+          <span id="currentTemp">--</span>°C
+        </div>
+        <p id="weatherDesc">--</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: detail box -->
+    <div class="detail-box-single">
+      <div class="detail-row">
+        <span>💧 Humidity</span>
+        <strong id="humidity">--</strong>
+      </div>
+      <div class="detail-row">
+        <span>💨 Wind Speed</span>
+        <strong id="windSpeed">--</strong>
+      </div>
+      <div class="detail-row">
+        <span>🌡️ Temperature</span>
+        <strong id="feelsLike">--</strong>
+      </div>
+    </div>
+
+  </div>
+</div>
+        
+
+    <!-- ANALYTICS -->
+    <div class="section">
+      <h2>📊 Weather Analytics</h2>
+     <div class="analytics-single-box">
+      <div class="analytics-row">
+      <span>🌡️ Average Forecast Temp</span>
+    <strong id="avgTemp">--</strong>
+    </div>
+    <div class="analytics-row">
+     <span>🌧️ Rain Risk</span>
+     <strong id="rainRisk">--</strong>
+    </div>
+    <div class="analytics-row">
+     <span>🔆 Max Temperature</span>
+     <strong id="maxTemp">--</strong>
+    </div>
+    <div class="analytics-row">
+     <span>❄️ Min Temperature</span>
+     <strong id="minTemp">--</strong>
+    </div>
+</div>
+
+      <!-- RECOMMENDATION -->
+      <div id="recommendation" class="recommendation hidden">
+        <h3>🎯 Activity Recommendation</h3>
+        <p id="recommendText"></p>
+        
+      </div>
+    </div>
+
+    <!-- 3-DAY FORECAST -->
+    <div class="section">
+      <h2>📅 3-Day Forecast</h2>
+      <div id="forecastContainer" class="forecast-grid"></div>
+    </div>
+   
+  </div>
+
+  <!-- FOOTER -->
+  <footer>Meow Meow Meow Meow Meow</footer>
+
+  <script src="renderer.js"></script>
+
+</body>
+</html>
